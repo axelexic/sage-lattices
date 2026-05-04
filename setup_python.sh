@@ -1,0 +1,14 @@
+#!/bin/sh
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+
+VENV_DIR_NAME="$SCRIPT_DIR/venv"
+VENV_PROMPT_NAME=$(basename $SCRIPT_DIR)
+
+SAGE="$HOME/Applications/SageMath-10-8.app/Contents/Frameworks/Sage.framework/Versions/10.8/local/bin/sage"
+
+if [ -d "$VENV_DIR_NAME" ]; then
+  echo "Virtual environment \"$VENV_DIR_NAME\" already exists"
+else
+	"$SAGE" --python -m venv --system-site-packages --prompt "$VENV_PROMPT_NAME" "$VENV_DIR_NAME"
+fi
